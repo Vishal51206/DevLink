@@ -1,15 +1,24 @@
 {
-  "name":"devlink-friendsuggest",
-  "version":"1.0.0",
-  "private":true,
-  "type":"module",
-  "engines":{"node":">=22.13"},
-  "scripts":{
-    "start":"node server.mjs",
-    "test":"node --test test/*.test.mjs",
-    "benchmark":"node benchmark/run.mjs && node benchmark/charts.mjs",
-    "build":"node build.mjs"
+  "name": "devlink-friendsuggest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
   },
-  "dependencies":{"react":"19.2.6","react-dom":"19.2.6","lucide-react":"1.31.0"},
-  "devDependencies":{"esbuild":"0.28.0","@fontsource-variable/inter":"5.2.8"}
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "benchmark": "node benchmark/run.mjs && node benchmark/charts.mjs",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "lucide-react": "1.31.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0",
+    "@fontsource-variable/inter": "5.2.8"
+  }
 }

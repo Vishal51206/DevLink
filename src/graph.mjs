@@ -14,7 +14,8 @@ export class Graph {
   }
 
   add(a, b) {
-    const left = this.friends(a), right = this.friends(b)
+    const left = this.friends(a),
+      right = this.friends(b)
     if (a === b) throw new RangeError('Self friendships are not allowed')
     if (left.has(b)) return false
     left.add(b)
