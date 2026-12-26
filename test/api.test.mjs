@@ -16,12 +16,12 @@ const post = (data) =>
   })
 test('network and health', async () => {
   assert.equal((await (await fetch(base + 'health')).json()).ok, true)
-  assert.equal((await (await fetch(base + 'network')).json()).people.length, 25)
+  assert.equal((await (await fetch(base + 'network')).json()).people.length, 51)
 })
 test('GET rankings and POST custom graph', async () => {
   const data = await (await fetch(base + 'users/1/recommendations?algorithm=both')).json()
   assert.equal(data.identical, true)
-  assert.deepEqual(data.bfs.rows[0], { id: 6, count: 4, mutual: [2, 3, 4, 5] })
+  assert.deepEqual(data.bfs.rows[0], { id: 6, count: 6, mutual: [2, 3, 4, 5, 26, 27] })
   const custom = await (
     await post({
       target: 1,
@@ -45,7 +45,7 @@ test('new connections rerank both endpoints without altering the seed', async ()
     const result = await (await post({ target, additions: [[1, 6]], algorithm: 'both' })).json()
     assert.ok(result.identical && result.friends.includes(friend))
     assert.ok(!result.bfs.rows.some((r) => r.id === friend))
-    if (target === 1) assert.ok(result.bfs.rows.some((r) => r.id === 16))
+    if (target === 1) assert.ok(result.bfs.rows.some((r) => r.id === 42))
     assert.ok(!(await (await post({ target })).json()).friends.includes(friend))
   }
 })
@@ -61,25 +61,25 @@ test('validation and isolated profile', async () => {
     assert.equal((await post(body)).status, 400)
   assert.equal((await post({ target: 999 })).status, 404)
   assert.equal((await fetch(base + 'recommendations')).status, 405)
-  assert.deepEqual((await (await post({ target: 25 })).json()).bfs.rows, [])
+  assert.deepEqual((await (await post({ target: 51 })).json()).bfs.rows, [])
 })
 test('React discovery uses exact skills and preserves the original mutual count order', async () => {
   const result = await (await fetch(base + 'users/1/recommendations?algorithm=both&skill=react')).json()
   assert.deepEqual(
     result.bfs.rows.map((row) => row.id),
-    [6, 7, 11, 12],
+    [6, 7, 11, 16, 20, 32, 12, 36, 23, 41],
   )
   assert.deepEqual(result.bfs.rows, result.naive.rows)
-  assert.equal(result.bfs.stats.candidates, 10)
+  assert.equal(result.bfs.stats.candidates, 30)
   const filtered = await (await post({ target: 1, skill: 'React', available: true })).json()
   assert.deepEqual(
     filtered.bfs.rows.map((row) => row.id),
-    [6, 7, 11],
+    [6, 7, 11, 16, 20, 32, 36, 41],
   )
   const java = await (await post({ target: 1, skill: 'Java' })).json()
   assert.deepEqual(
     java.bfs.rows.map((row) => row.id),
-    [9],
+    [9, 33, 25],
   )
 })
 test('portfolio filters never apply to custom graphs', async () => {

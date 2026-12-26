@@ -1,3 +1,4 @@
+import { discover } from './discovery.mjs'
 import { Graph, bfs, naive } from './graph.mjs'
 import { people, edges } from './people.mjs'
 
@@ -20,6 +21,16 @@ function validateEdges(pairs, size) {
     }
   }
   return pairs
+}
+
+function search(body) {
+  if (body.graph !== undefined) fail('Use the recommendations endpoint for custom graphs')
+  if (!Number.isInteger(body.target)) fail('Expected an integer target')
+  if (body.target < 1 || body.target > people.length) fail('User not found', 404)
+  const network = new Graph(people.length, edges)
+  const changes = body.additions === undefined ? [] : body.additions
+  for (const [a, b] of validateEdges(changes, people.length)) network.add(a, b)
+  return discover(network, body)
 }
 
 function recommend({
@@ -113,7 +124,23 @@ export async function api(request, benchmarks) {
         }),
       )
     }
-    if (path === '/api/recommendations') {
+    if (path === '/api/discover' && request.method === 'GET') {
+      const p = url.searchParams
+      if (p.has('available') && !['true', 'false'].includes(p.get('available')))
+        fail('Use true or false')
+      return json(
+        search({
+          target: Number(p.get('target') ?? 1),
+          q: p.get('q') ?? '',
+          skills: p.getAll('skill'),
+          city: p.get('city') ?? '',
+          role: p.get('role') ?? '',
+          match: p.get('match') ?? 'all',
+          available: p.get('available') === 'true',
+        }),
+      )
+    }
+    if (path === '/api/recommendations' || path === '/api/discover') {
       method('POST')
       if (request.headers.get('content-type')?.split(';')[0].trim() !== 'application/json')
         fail('Send application/json', 415)
@@ -126,7 +153,7 @@ export async function api(request, benchmarks) {
         fail('Invalid JSON')
       }
       if (!body || typeof body !== 'object' || Array.isArray(body)) fail('Expected a JSON object')
-      return json(recommend(body))
+      return json(path === '/api/discover' ? search(body) : recommend(body))
     }
     fail('Unknown endpoint', 404)
   } catch (error) {

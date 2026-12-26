@@ -25,7 +25,7 @@
       ]
     },
     {
-      "name": "Demo network",
+      "name": "Developer network",
       "request": {
         "method": "GET",
         "url": "{{baseUrl}}/api/network"
@@ -38,7 +38,7 @@
             "exec": [
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Profiles\", function () { pm.expect(devlinkResult.people.length === 25).to.eql(true); });",
+              "pm.test(\"Profiles\", function () { pm.expect(devlinkResult.people.length === 51).to.eql(true); });",
               "pm.test(\"Edges\", function () { pm.expect(devlinkResult.edges.length > 30).to.eql(true); });"
             ]
           }
@@ -60,7 +60,7 @@
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "pm.test(\"Same results\", function () { pm.expect(devlinkResult.identical).to.eql(true); });",
-              "pm.test(\"Best match\", function () { pm.expect(devlinkResult.bfs.rows[0].id === 6 && devlinkResult.bfs.rows[0].count === 4).to.eql(true); });",
+              "pm.test(\"Best match\", function () { pm.expect(devlinkResult.bfs.rows[0].id === 6 && devlinkResult.bfs.rows[0].count === 6).to.eql(true); });",
               "pm.test(\"Exclusions\", function () { pm.expect(devlinkResult.bfs.rows.every(r => r.id !== 1 && !devlinkResult.friends.includes(r.id))).to.eql(true); });"
             ]
           }
@@ -81,7 +81,7 @@
             "exec": [
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Every user examined\", function () { pm.expect(devlinkResult.naive.stats.usersExamined === 25).to.eql(true); });"
+              "pm.test(\"Every user examined\", function () { pm.expect(devlinkResult.naive.stats.usersExamined === 51).to.eql(true); });"
             ]
           }
         }
@@ -91,7 +91,7 @@
       "name": "Isolated user",
       "request": {
         "method": "GET",
-        "url": "{{baseUrl}}/api/users/25/recommendations"
+        "url": "{{baseUrl}}/api/users/51/recommendations"
       },
       "event": [
         {
@@ -228,7 +228,7 @@
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
               "pm.test(\"Friend added\", function () { pm.expect(devlinkResult.friends.includes(6)).to.eql(true); });",
-              "pm.test(\"New candidate\", function () { pm.expect(devlinkResult.bfs.rows.some(r => r.id === 16)).to.eql(true); });",
+              "pm.test(\"New candidate\", function () { pm.expect(devlinkResult.bfs.rows.some(r => r.id === 42)).to.eql(true); });",
               "pm.test(\"Removed candidate\", function () { pm.expect(!devlinkResult.bfs.rows.some(r => r.id === 6)).to.eql(true); });"
             ]
           }
@@ -391,7 +391,7 @@
             "exec": [
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Ranked available developers\", function () { pm.expect(devlinkResult.bfs.rows.map(r=>r.id).join(',')==='6,7,11').to.eql(true); });",
+              "pm.test(\"React matches\", function () { pm.expect(devlinkResult.bfs.rows.map(r=>r.id).join(',')==='6,7,11,16,20,32,36,41').to.eql(true); });",
               "pm.test(\"Same ranking\", function () { pm.expect(devlinkResult.identical).to.eql(true); });"
             ]
           }
@@ -399,7 +399,7 @@
       ]
     },
     {
-      "name": "Exact skill match",
+      "name": "Exact Java skill",
       "request": {
         "method": "POST",
         "url": "{{baseUrl}}/api/recommendations",
@@ -422,17 +422,41 @@
             "exec": [
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Java and JavaScript differ\", function () { pm.expect(devlinkResult.bfs.matches === 1 && devlinkResult.bfs.rows[0].id === 9).to.eql(true); });"
+              "pm.test(\"Exclude JavaScript\", function () { pm.expect(devlinkResult.bfs.matches === 3 && devlinkResult.bfs.rows[0].id === 9).to.eql(true); });"
             ]
           }
         }
       ]
     },
     {
-      "name": "Search name",
+      "name": "Discovery",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/discover?target=1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"30 through mutuals\", function () { pm.expect(devlinkResult.mutuals.length === 30).to.eql(true); });",
+              "pm.test(\"10 available strangers\", function () { pm.expect(devlinkResult.outside.length === 10).to.eql(true); });",
+              "pm.test(\"10 friends\", function () { pm.expect(devlinkResult.friends.length === 10).to.eql(true); });",
+              "pm.test(\"Order\", function () { pm.expect(devlinkResult.order[29]===devlinkResult.mutuals[29].id && devlinkResult.order[30]===devlinkResult.outside[0].id).to.eql(true); });",
+              "pm.test(\"Disjoint\", function () { pm.expect(new Set(devlinkResult.order.concat(devlinkResult.friends.map(f=>f.id))).size===50).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "React + TypeScript",
       "request": {
         "method": "POST",
-        "url": "{{baseUrl}}/api/recommendations",
+        "url": "{{baseUrl}}/api/discover",
         "header": [
           {
             "key": "Content-Type",
@@ -441,7 +465,7 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"target\": 1,\n  \"q\": \"ananya\"\n}"
+          "raw": "{\n  \"target\": 1,\n  \"skills\": [\n    \"React\",\n    \"TypeScript\"\n  ]\n}"
         }
       },
       "event": [
@@ -452,7 +476,121 @@
             "exec": [
               "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"One profile\", function () { pm.expect(devlinkResult.bfs.matches === 1 && devlinkResult.bfs.rows[0].id === 6).to.eql(true); });"
+              "pm.test(\"Mutuals first\", function () { pm.expect(devlinkResult.order.join(',')==='6,11,20,36,41,42').to.eql(true); });",
+              "pm.test(\"Outside\", function () { pm.expect(devlinkResult.outside[0].id===42).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Outside only",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/discover?target=1&skill=Rust"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"No false BFS hits\", function () { pm.expect(devlinkResult.mutuals.length===0).to.eql(true); });",
+              "pm.test(\"One outsider\", function () { pm.expect(devlinkResult.order[0]===51 && devlinkResult.outside[0].count===0).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reclassify after connecting",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/discover",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"additions\": [\n    [\n      1,\n      6\n    ]\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Direct friend excluded\", function () { pm.expect(!devlinkResult.order.includes(6)).to.eql(true); });",
+              "pm.test(\"Mira becomes a mutual\", function () { pm.expect(devlinkResult.mutuals.some(r=>r.id===42 && r.count===1)).to.eql(true); });",
+              "pm.test(\"Outside count\", function () { pm.expect(devlinkResult.counts.outside===9).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search and availability",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/discover",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"q\": \"ananya\",\n  \"available\": true\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Name match\", function () { pm.expect(devlinkResult.order.length===1 && devlinkResult.order[0]===6).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid skill list",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/discover",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"skills\": \"react\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Validation error\", function () { pm.expect(typeof devlinkResult.error==='string').to.eql(true); });"
             ]
           }
         }
