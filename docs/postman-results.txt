@@ -1,25 +1,25 @@
 DevLink | FriendSuggest
 
 → Service health
-  GET http://127.0.0.1:3000/api/health [200 OK, 232B, 58ms]
+  GET http://127.0.0.1:3000/api/health [200 OK, 232B, 57ms]
   ✓  HTTP 200
   ✓  Healthy
 
 → Developer network
-  GET http://127.0.0.1:3000/api/network [200 OK, 13.54kB, 6ms]
+  GET http://127.0.0.1:3000/api/network [200 OK, 13.54kB, 5ms]
   ✓  HTTP 200
   ✓  Profiles
   ✓  Edges
 
 → Full comparison
-  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=both [200 OK, 2.77kB, 7ms]
+  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=both [200 OK, 2.77kB, 6ms]
   ✓  HTTP 200
   ✓  Same results
   ✓  Best match
   ✓  Exclusions
 
 → Baseline only
-  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=naive [200 OK, 1.54kB, 5ms]
+  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=naive [200 OK, 1.54kB, 4ms]
   ✓  HTTP 200
   ✓  Every user examined
 
@@ -29,7 +29,7 @@ DevLink | FriendSuggest
   ✓  Empty ranking
 
 → PDF example one
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 682B, 6ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 682B, 8ms]
   ✓  HTTP 200
   ✓  Exact order
   ✓  Same paths
@@ -43,26 +43,26 @@ DevLink | FriendSuggest
   ✓  Two mutuals
 
 → PDF exercise
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 683B, 7ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 683B, 5ms]
   ✓  HTTP 200
   ✓  Exact order
   ✓  Same paths
   ✓  Two mutuals
 
 → Add a friendship
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 1.53kB, 7ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 1.53kB, 6ms]
   ✓  HTTP 200
   ✓  Friend added
   ✓  New candidate
   ✓  Removed candidate
 
 → Reverse friendship
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 1.32kB, 9ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 1.32kB, 5ms]
   ✓  HTTP 200
   ✓  Undirected
 
 → Self loop
-  POST http://127.0.0.1:3000/api/recommendations [400 Bad Request, 294B, 3ms]
+  POST http://127.0.0.1:3000/api/recommendations [400 Bad Request, 294B, 11ms]
   ✓  HTTP 400
   ✓  Error explained
 
@@ -72,19 +72,19 @@ DevLink | FriendSuggest
   ✓  Error explained
 
 → Missing user
-  POST http://127.0.0.1:3000/api/recommendations [404 Not Found, 254B, 12ms]
+  POST http://127.0.0.1:3000/api/recommendations [404 Not Found, 254B, 3ms]
   ✓  HTTP 404
   ✓  Error explained
 
 → Benchmark report
-  GET http://127.0.0.1:3000/api/benchmarks [200 OK, 6.23kB, 13ms]
+  GET http://127.0.0.1:3000/api/benchmarks [200 OK, 6.23kB, 5ms]
   ✓  HTTP 200
   ✓  All sizes
   ✓  Identical rankings
   ✓  Five runs
 
 → React + available
-  GET http://127.0.0.1:3000/api/users/1/recommendations?skill=React&available=true&algorithm=both [200 OK, 1.16kB, 4ms]
+  GET http://127.0.0.1:3000/api/users/1/recommendations?skill=React&available=true&algorithm=both [200 OK, 1.16kB, 3ms]
   ✓  HTTP 200
   ✓  React matches
   ✓  Same ranking
@@ -95,7 +95,7 @@ DevLink | FriendSuggest
   ✓  Exclude JavaScript
 
 → Discovery
-  GET http://127.0.0.1:3000/api/discover?target=1 [200 OK, 2.27kB, 13ms]
+  GET http://127.0.0.1:3000/api/discover?target=1 [200 OK, 2.27kB, 14ms]
   ✓  HTTP 200
   ✓  30 through mutuals
   ✓  10 available strangers
@@ -104,31 +104,31 @@ DevLink | FriendSuggest
   ✓  Disjoint
 
 → React + TypeScript
-  POST http://127.0.0.1:3000/api/discover [200 OK, 674B, 15ms]
+  POST http://127.0.0.1:3000/api/discover [200 OK, 674B, 4ms]
   ✓  HTTP 200
   ✓  Mutuals first
   ✓  Outside
 
 → Outside only
-  GET http://127.0.0.1:3000/api/discover?target=1&skill=Rust [200 OK, 440B, 5ms]
+  GET http://127.0.0.1:3000/api/discover?target=1&skill=Rust [200 OK, 440B, 3ms]
   ✓  HTTP 200
   ✓  No false BFS hits
   ✓  One outsider
 
 → Reclassify after connecting
-  POST http://127.0.0.1:3000/api/discover [200 OK, 2.26kB, 4ms]
+  POST http://127.0.0.1:3000/api/discover [200 OK, 2.26kB, 3ms]
   ✓  HTTP 200
   ✓  Direct friend excluded
   ✓  Mira becomes a mutual
   ✓  Outside count
 
 → Search and availability
-  POST http://127.0.0.1:3000/api/discover [200 OK, 451B, 4ms]
+  POST http://127.0.0.1:3000/api/discover [200 OK, 451B, 3ms]
   ✓  HTTP 200
   ✓  Name match
 
 → Invalid skill list
-  POST http://127.0.0.1:3000/api/discover [400 Bad Request, 312B, 2ms]
+  POST http://127.0.0.1:3000/api/discover [400 Bad Request, 312B, 5ms]
   ✓  HTTP 400
   ✓  Validation error
 
@@ -145,9 +145,9 @@ DevLink | FriendSuggest
 ├─────────────────────────┼──────────────────┼─────────────────┤
 │              assertions │               66 │               0 │
 ├─────────────────────────┴──────────────────┴─────────────────┤
-│ total run duration: 661ms                                    │
+│ total run duration: 577ms                                    │
 ├──────────────────────────────────────────────────────────────┤
 │ total data received: 33.48kB (approx)                        │
 ├──────────────────────────────────────────────────────────────┤
-│ average response time: 8ms [min: 2ms, max: 58ms, s.d.: 11ms] │
+│ average response time: 7ms [min: 3ms, max: 57ms, s.d.: 11ms] │
 └──────────────────────────────────────────────────────────────┘
