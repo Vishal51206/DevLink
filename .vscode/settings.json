@@ -1,0 +1,12 @@
+{
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "search.exclude": {
+    "public/app.js": true,
+    "public/app.css": true,
+    "web/icons.json": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true
+  }
+}

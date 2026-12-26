@@ -1,0 +1,45 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DevLink: Run all tests",
+      "type": "process",
+      "command": "node",
+      "args": ["--test"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "DevLink: Install build dependencies",
+      "type": "shell",
+      "command": "npm",
+      "windows": { "command": "npm.cmd" },
+      "args": ["ci"],
+      "problemMatcher": []
+    },
+    {
+      "label": "DevLink: Build React",
+      "type": "process",
+      "command": "node",
+      "args": ["build.mjs"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "DevLink: Watch React changes",
+      "type": "process",
+      "command": "node",
+      "args": ["build.mjs", "--watch"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "DevLink: Run full benchmark",
+      "type": "shell",
+      "command": "npm",
+      "windows": { "command": "npm.cmd" },
+      "args": ["run", "benchmark"],
+      "problemMatcher": []
+    }
+  ]
+}

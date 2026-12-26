@@ -9,6 +9,25 @@ A backend developer needs a teammate who knows React. Searching everyone says li
 
 ![DevLink showing four two-hop paths from Aarav to Ananya](docs/discover.jpg)
 
+## Run in VS Code
+
+1. Extract the ZIP completely and open **DevLink.code-workspace** in VS Code. You can also use **File → Open Folder** and select the folder containing this README and the .vscode directory.
+2. Check that Node.js 22.13 or newer is available using `node -v` in **Terminal → New Terminal**. If you just installed Node, restart VS Code.
+3. Press **F5**. If prompted, select **DevLink: Run app**. The built-in Node debugger runs the API and serves the included React build. The browser should open at [http://127.0.0.1:3000](http://127.0.0.1:3000). No extensions, API keys or npm install are needed to run the demo.
+4. Press **Shift+F5** to stop. For an occupied port, change PORT in [.vscode/launch.json](.vscode/launch.json) to 3001. Update the Postman baseUrl to match.
+
+### Work on the code
+
+Use **Terminal → Run Task** to select a DevLink task.
+
+- **Run all tests** runs the Node test suite. To step through the graph, open [src/graph.mjs](src/graph.mjs), put a breakpoint inside the inner loop of bfs, and run **DevLink: Debug graph tests** from the Run and Debug panel.
+- **Install build dependencies** runs npm ci. Run it once before editing the client. It requires internet access.
+- **Watch React changes** rebuilds the client when you save JSX or CSS inside [web/](web/). Refresh the browser to see changes. Stop the watcher with **Tasks: Terminate Task**. Use **Ctrl+Shift+B** for a one-time build.
+- For API edits, save [src/api.mjs](src/api.mjs) and restart debugging with **Ctrl+Shift+F5**. Use the [Postman collection](postman/DevLink.postman_collection.json) to call the local API.
+- **Run full benchmark** regenerates all benchmark files. The recorded measurements are already included.
+
+If F5 is unavailable, open **Run → Start Debugging** or use the terminal command below. Running only the HTML file cannot serve the API.
+
 ## Run the demo
 
 Use Node.js 22.13+ (tested with 24.24). Extract the entire folder. From the directory containing this README run
