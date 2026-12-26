@@ -15,7 +15,7 @@ function validateEdges(pairs, size) {
   return pairs
 }
 
-function recommend({target, algorithm='bfs', graph, additions=[]}) {
+function recommend({target, algorithm='bfs', graph, additions=[], skill='', q='', available=false}) {
   if (!['bfs','naive','both'].includes(algorithm)) fail('Choose bfs, naive or both')
   const size = graph === undefined ? people.length : graph?.size
   if (!Number.isInteger(size) || size < 1 || size > 1000) fail('Graph size must be 1 to 1000')
@@ -27,6 +27,22 @@ function recommend({target, algorithm='bfs', graph, additions=[]}) {
   if (algorithm !== 'naive') result.bfs = bfs(network,target)
   if (algorithm !== 'bfs') result.naive = naive(network,target)
   if (algorithm === 'both') result.identical = JSON.stringify(result.naive.rows) === JSON.stringify(result.bfs.rows)
+  if (typeof skill !== 'string' || typeof q !== 'string' || typeof available !== 'boolean' ||
+      q.length > 100 || skill.length > 50) fail('Invalid search filters')
+  if (graph && (skill || q || available)) fail('Profile filters require the developer directory')
+  // Preserve the full-graph ranking and counters. Apply the same eligibility
+  // predicate to both outputs, including when their rankings are compared.
+  const query = q.trim().toLowerCase(), wanted = skill.trim().toLowerCase()
+  for (const method of [result.bfs, result.naive]) {
+    if (!method || graph) continue
+    method.rows = method.rows.filter(({id}) => {
+      const p = people[id-1]
+      return (!available || p.available) &&
+        (!wanted || p.skills.some(s=>s.toLowerCase() === wanted)) &&
+        (!query || [p.name,p.role,p.city,...p.skills].some(s=>s.toLowerCase().includes(query)))
+    })
+    method.matches = method.rows.length
+  }
   return result
 }
 
@@ -41,7 +57,10 @@ export async function api(request, benchmarks) {
     const match = path.match(/^\/api\/users\/(\d+)\/recommendations$/)
     if (match) {
       method('GET')
-      return json(recommend({target:Number(match[1]),algorithm:url.searchParams.get('algorithm') ?? 'bfs'}))
+      const params = url.searchParams
+      if (params.has('available') && !['true','false'].includes(params.get('available'))) fail('Use true or false')
+      return json(recommend({target:Number(match[1]),algorithm:params.get('algorithm') ?? 'bfs',
+        q:params.get('q') || '',skill:params.get('skill') || '',available:params.get('available') === 'true'}))
     }
     if (path === '/api/recommendations') {
       method('POST')

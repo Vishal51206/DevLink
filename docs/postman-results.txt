@@ -1,63 +1,63 @@
-Orbit | FriendSuggest
+DevLink | FriendSuggest
 
 → Service health
-  GET http://127.0.0.1:3000/api/health [200 OK, 232B, 45ms]
+  GET http://127.0.0.1:3000/api/health [200 OK, 232B, 79ms]
   ✓  HTTP 200
   ✓  Healthy
 
 → Demo network
-  GET http://127.0.0.1:3000/api/network [200 OK, 2.84kB, 6ms]
+  GET http://127.0.0.1:3000/api/network [200 OK, 6.57kB, 6ms]
   ✓  HTTP 200
   ✓  Profiles
   ✓  Edges
 
 → Full comparison
-  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=both [200 OK, 1.19kB, 5ms]
+  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=both [200 OK, 1.22kB, 6ms]
   ✓  HTTP 200
   ✓  Same results
   ✓  Best match
   ✓  Exclusions
 
 → Baseline only
-  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=naive [200 OK, 738B, 4ms]
+  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=naive [200 OK, 751B, 5ms]
   ✓  HTTP 200
   ✓  Every user examined
 
 → Isolated user
-  GET http://127.0.0.1:3000/api/users/25/recommendations [200 OK, 380B, 6ms]
+  GET http://127.0.0.1:3000/api/users/25/recommendations [200 OK, 392B, 5ms]
   ✓  HTTP 200
   ✓  Empty ranking
 
 → PDF example one
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 682B, 8ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 682B, 11ms]
   ✓  HTTP 200
   ✓  Exact order
   ✓  Same paths
   ✓  Two mutuals
 
 → PDF example two
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 554B, 6ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 554B, 7ms]
   ✓  HTTP 200
   ✓  Exact order
   ✓  Same paths
   ✓  Two mutuals
 
 → PDF exercise
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 683B, 5ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 683B, 7ms]
   ✓  HTTP 200
   ✓  Exact order
   ✓  Same paths
   ✓  Two mutuals
 
 → Add a friendship
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 768B, 6ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 781B, 8ms]
   ✓  HTTP 200
   ✓  Friend added
   ✓  New candidate
   ✓  Removed candidate
 
 → Reverse friendship
-  POST http://127.0.0.1:3000/api/recommendations [200 OK, 678B, 6ms]
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 690B, 13ms]
   ✓  HTTP 200
   ✓  Undirected
 
@@ -67,7 +67,7 @@ Orbit | FriendSuggest
   ✓  Error explained
 
 → Invalid method
-  POST http://127.0.0.1:3000/api/recommendations [400 Bad Request, 267B, 8ms]
+  POST http://127.0.0.1:3000/api/recommendations [400 Bad Request, 267B, 5ms]
   ✓  HTTP 400
   ✓  Error explained
 
@@ -77,28 +77,44 @@ Orbit | FriendSuggest
   ✓  Error explained
 
 → Benchmark report
-  GET http://127.0.0.1:3000/api/benchmarks [200 OK, 6.23kB, 4ms]
+  GET http://127.0.0.1:3000/api/benchmarks [200 OK, 6.23kB, 9ms]
   ✓  HTTP 200
   ✓  All sizes
   ✓  Identical rankings
   ✓  Five runs
 
-┌─────────────────────────┬──────────────────┬─────────────────┐
-│                         │         executed │          failed │
-├─────────────────────────┼──────────────────┼─────────────────┤
-│              iterations │                1 │               0 │
-├─────────────────────────┼──────────────────┼─────────────────┤
-│                requests │               14 │               0 │
-├─────────────────────────┼──────────────────┼─────────────────┤
-│            test-scripts │               14 │               0 │
-├─────────────────────────┼──────────────────┼─────────────────┤
-│      prerequest-scripts │                0 │               0 │
-├─────────────────────────┼──────────────────┼─────────────────┤
-│              assertions │               41 │               0 │
-├─────────────────────────┴──────────────────┴─────────────────┤
-│ total run duration: 423ms                                    │
-├──────────────────────────────────────────────────────────────┤
-│ total data received: 12.67kB (approx)                        │
-├──────────────────────────────────────────────────────────────┤
-│ average response time: 8ms [min: 4ms, max: 45ms, s.d.: 10ms] │
-└──────────────────────────────────────────────────────────────┘
+→ React + available
+  GET http://127.0.0.1:3000/api/users/1/recommendations?skill=React&available=true&algorithm=both [200 OK, 740B, 4ms]
+  ✓  HTTP 200
+  ✓  Ranked available developers
+  ✓  Same ranking
+
+→ Exact skill match
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 434B, 5ms]
+  ✓  HTTP 200
+  ✓  Java and JavaScript differ
+
+→ Search name
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 438B, 4ms]
+  ✓  HTTP 200
+  ✓  One profile
+
+┌─────────────────────────┬──────────────────┬──────────────────┐
+│                         │         executed │           failed │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              iterations │                1 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│                requests │               17 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│            test-scripts │               17 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│      prerequest-scripts │                0 │                0 │
+├─────────────────────────┼──────────────────┼──────────────────┤
+│              assertions │               48 │                0 │
+├─────────────────────────┴──────────────────┴──────────────────┤
+│ total run duration: 599ms                                     │
+├───────────────────────────────────────────────────────────────┤
+│ total data received: 17.42kB (approx)                         │
+├───────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 4ms, max: 79ms, s.d.: 17ms] │
+└───────────────────────────────────────────────────────────────┘

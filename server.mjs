@@ -38,5 +38,5 @@ export function server() {
 }
 if (resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT || 3000)
-  server().listen(port,process.env.HOST || '127.0.0.1',()=> console.log('Orbit is running at http://localhost:' + port))
+  server().listen(port,process.env.HOST || '127.0.0.1',()=> console.log('DevLink is running at http://localhost:' + port))
 }

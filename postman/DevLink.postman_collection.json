@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Orbit | FriendSuggest",
+    "name": "DevLink | FriendSuggest",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -16,9 +16,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Healthy\", function () { pm.expect(orbitResult.ok).to.eql(true); });"
+              "pm.test(\"Healthy\", function () { pm.expect(devlinkResult.ok).to.eql(true); });"
             ]
           }
         }
@@ -36,10 +36,10 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Profiles\", function () { pm.expect(orbitResult.people.length === 25).to.eql(true); });",
-              "pm.test(\"Edges\", function () { pm.expect(orbitResult.edges.length > 30).to.eql(true); });"
+              "pm.test(\"Profiles\", function () { pm.expect(devlinkResult.people.length === 25).to.eql(true); });",
+              "pm.test(\"Edges\", function () { pm.expect(devlinkResult.edges.length > 30).to.eql(true); });"
             ]
           }
         }
@@ -57,11 +57,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Same results\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
-              "pm.test(\"Best match\", function () { pm.expect(orbitResult.bfs.rows[0].id === 6 && orbitResult.bfs.rows[0].count === 4).to.eql(true); });",
-              "pm.test(\"Exclusions\", function () { pm.expect(orbitResult.bfs.rows.every(r => r.id !== 1 && !orbitResult.friends.includes(r.id))).to.eql(true); });"
+              "pm.test(\"Same results\", function () { pm.expect(devlinkResult.identical).to.eql(true); });",
+              "pm.test(\"Best match\", function () { pm.expect(devlinkResult.bfs.rows[0].id === 6 && devlinkResult.bfs.rows[0].count === 4).to.eql(true); });",
+              "pm.test(\"Exclusions\", function () { pm.expect(devlinkResult.bfs.rows.every(r => r.id !== 1 && !devlinkResult.friends.includes(r.id))).to.eql(true); });"
             ]
           }
         }
@@ -79,9 +79,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Every user examined\", function () { pm.expect(orbitResult.naive.stats.usersExamined === 25).to.eql(true); });"
+              "pm.test(\"Every user examined\", function () { pm.expect(devlinkResult.naive.stats.usersExamined === 25).to.eql(true); });"
             ]
           }
         }
@@ -99,9 +99,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Empty ranking\", function () { pm.expect(orbitResult.bfs.rows.length === 0).to.eql(true); });"
+              "pm.test(\"Empty ranking\", function () { pm.expect(devlinkResult.bfs.rows.length === 0).to.eql(true); });"
             ]
           }
         }
@@ -129,11 +129,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Exact order\", function () { pm.expect(orbitResult.bfs.rows.map(r => r.id).join(',') === '4,5,6').to.eql(true); });",
-              "pm.test(\"Same paths\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
-              "pm.test(\"Two mutuals\", function () { pm.expect(orbitResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
+              "pm.test(\"Exact order\", function () { pm.expect(devlinkResult.bfs.rows.map(r => r.id).join(',') === '4,5,6').to.eql(true); });",
+              "pm.test(\"Same paths\", function () { pm.expect(devlinkResult.identical).to.eql(true); });",
+              "pm.test(\"Two mutuals\", function () { pm.expect(devlinkResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
             ]
           }
         }
@@ -161,11 +161,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Exact order\", function () { pm.expect(orbitResult.bfs.rows.map(r => r.id).join(',') === '4').to.eql(true); });",
-              "pm.test(\"Same paths\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
-              "pm.test(\"Two mutuals\", function () { pm.expect(orbitResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
+              "pm.test(\"Exact order\", function () { pm.expect(devlinkResult.bfs.rows.map(r => r.id).join(',') === '4').to.eql(true); });",
+              "pm.test(\"Same paths\", function () { pm.expect(devlinkResult.identical).to.eql(true); });",
+              "pm.test(\"Two mutuals\", function () { pm.expect(devlinkResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
             ]
           }
         }
@@ -193,11 +193,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Exact order\", function () { pm.expect(orbitResult.bfs.rows.map(r => r.id).join(',') === '5,4,6').to.eql(true); });",
-              "pm.test(\"Same paths\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
-              "pm.test(\"Two mutuals\", function () { pm.expect(orbitResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
+              "pm.test(\"Exact order\", function () { pm.expect(devlinkResult.bfs.rows.map(r => r.id).join(',') === '5,4,6').to.eql(true); });",
+              "pm.test(\"Same paths\", function () { pm.expect(devlinkResult.identical).to.eql(true); });",
+              "pm.test(\"Two mutuals\", function () { pm.expect(devlinkResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
             ]
           }
         }
@@ -225,11 +225,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Friend added\", function () { pm.expect(orbitResult.friends.includes(6)).to.eql(true); });",
-              "pm.test(\"New candidate\", function () { pm.expect(orbitResult.bfs.rows.some(r => r.id === 16)).to.eql(true); });",
-              "pm.test(\"Removed candidate\", function () { pm.expect(!orbitResult.bfs.rows.some(r => r.id === 6)).to.eql(true); });"
+              "pm.test(\"Friend added\", function () { pm.expect(devlinkResult.friends.includes(6)).to.eql(true); });",
+              "pm.test(\"New candidate\", function () { pm.expect(devlinkResult.bfs.rows.some(r => r.id === 16)).to.eql(true); });",
+              "pm.test(\"Removed candidate\", function () { pm.expect(!devlinkResult.bfs.rows.some(r => r.id === 6)).to.eql(true); });"
             ]
           }
         }
@@ -257,9 +257,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"Undirected\", function () { pm.expect(orbitResult.friends.includes(1)).to.eql(true); });"
+              "pm.test(\"Undirected\", function () { pm.expect(devlinkResult.friends.includes(1)).to.eql(true); });"
             ]
           }
         }
@@ -287,9 +287,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
-              "pm.test(\"Error explained\", function () { pm.expect(typeof orbitResult.error === \"string\").to.eql(true); });"
+              "pm.test(\"Error explained\", function () { pm.expect(typeof devlinkResult.error === \"string\").to.eql(true); });"
             ]
           }
         }
@@ -317,9 +317,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
-              "pm.test(\"Error explained\", function () { pm.expect(typeof orbitResult.error === \"string\").to.eql(true); });"
+              "pm.test(\"Error explained\", function () { pm.expect(typeof devlinkResult.error === \"string\").to.eql(true); });"
             ]
           }
         }
@@ -347,9 +347,9 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
-              "pm.test(\"Error explained\", function () { pm.expect(typeof orbitResult.error === \"string\").to.eql(true); });"
+              "pm.test(\"Error explained\", function () { pm.expect(typeof devlinkResult.error === \"string\").to.eql(true); });"
             ]
           }
         }
@@ -367,11 +367,92 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "const orbitResult = pm.response.json();",
+              "const devlinkResult = pm.response.json();",
               "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
-              "pm.test(\"All sizes\", function () { pm.expect(orbitResult.datasets.length === 5 && orbitResult.datasets[4].n === 500000).to.eql(true); });",
-              "pm.test(\"Identical rankings\", function () { pm.expect(orbitResult.datasets.every(d => d.identical)).to.eql(true); });",
-              "pm.test(\"Five runs\", function () { pm.expect(orbitResult.datasets.every(d => d.bfs.runs.length === 5 && d.naive.runs.length === 5)).to.eql(true); });"
+              "pm.test(\"All sizes\", function () { pm.expect(devlinkResult.datasets.length === 5 && devlinkResult.datasets[4].n === 500000).to.eql(true); });",
+              "pm.test(\"Identical rankings\", function () { pm.expect(devlinkResult.datasets.every(d => d.identical)).to.eql(true); });",
+              "pm.test(\"Five runs\", function () { pm.expect(devlinkResult.datasets.every(d => d.bfs.runs.length === 5 && d.naive.runs.length === 5)).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "React + available",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1/recommendations?skill=React&available=true&algorithm=both"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Ranked available developers\", function () { pm.expect(devlinkResult.bfs.rows.map(r=>r.id).join(',')==='6,7,11').to.eql(true); });",
+              "pm.test(\"Same ranking\", function () { pm.expect(devlinkResult.identical).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exact skill match",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"skill\": \"Java\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Java and JavaScript differ\", function () { pm.expect(devlinkResult.bfs.matches === 1 && devlinkResult.bfs.rows[0].id === 9).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search name",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"q\": \"ananya\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const devlinkResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"One profile\", function () { pm.expect(devlinkResult.bfs.matches === 1 && devlinkResult.bfs.rows[0].id === 6).to.eql(true); });"
             ]
           }
         }
