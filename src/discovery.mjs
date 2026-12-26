@@ -5,6 +5,23 @@ const invalid = (message) => {
   throw Object.assign(new Error(message), { status: 400 })
 }
 const normalize = (s) => s.toLowerCase().trim()
+// Match whole technology names before falling back to partial free text.
+// This keeps Go distinct from MongoDB and Java distinct from JavaScript.
+const knownSkills = new Set(people.flatMap((p) => p.skills.map(normalize)))
+function searchTerms(q) {
+  const words = normalize(q)
+    .split(/[\s,]+/)
+    .filter(Boolean)
+  const terms = []
+  for (let i = 0; i < words.length; i++) {
+    const pair = words[i] + ' ' + words[i + 1]
+    if (knownSkills.has(pair)) {
+      terms.push(pair)
+      i++
+    } else terms.push(words[i])
+  }
+  return terms
+}
 function predicate({
   q = '',
   skills = [],
@@ -24,9 +41,7 @@ function predicate({
   )
     invalid('Check search text, skills, match mode, role, location and availability')
   const required = [...new Set([...skills, skill].map(normalize).filter(Boolean))]
-  const terms = normalize(q)
-    .split(/[\s,]+/)
-    .filter(Boolean)
+  const terms = searchTerms(q)
   const wantedCity = normalize(city),
     wantedRole = normalize(role)
   return ({ id }) => {
@@ -38,7 +53,7 @@ function predicate({
       (!wantedCity || normalize(p.city) === wantedCity) &&
       (!wantedRole || normalize(p.role) === wantedRole) &&
       (!required.length || required[match === 'all' ? 'every' : 'some']((s) => stack.includes(s))) &&
-      terms.every((term) => text.includes(term))
+      terms.every((term) => (knownSkills.has(term) ? stack.includes(term) : text.includes(term)))
     )
   }
 }

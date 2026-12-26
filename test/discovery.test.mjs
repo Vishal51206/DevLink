@@ -95,3 +95,12 @@ test('query endpoint and request validation', async () => {
     await request({ target: 1, ...data }, 400)
   await request({ target: 52 }, 404)
 })
+
+test('typed skill names are exact, even when names overlap or consist of multiple words', async () => {
+  for (const skill of ['Go', 'Java', 'SQL', 'Spring Boot', 'Tailwind CSS']) {
+    const queried = await request({ target: 1, q: skill.toLowerCase() })
+    const checked = await request({ target: 1, skills: [skill] })
+    assert.deepEqual(queried, checked)
+  }
+  assert.deepEqual((await request({ target: 1, q: 'Anan react' })).order, [6])
+})
