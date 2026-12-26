@@ -1,0 +1,104 @@
+Orbit | FriendSuggest
+
+→ Service health
+  GET http://127.0.0.1:3000/api/health [200 OK, 232B, 45ms]
+  ✓  HTTP 200
+  ✓  Healthy
+
+→ Demo network
+  GET http://127.0.0.1:3000/api/network [200 OK, 2.84kB, 6ms]
+  ✓  HTTP 200
+  ✓  Profiles
+  ✓  Edges
+
+→ Full comparison
+  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=both [200 OK, 1.19kB, 5ms]
+  ✓  HTTP 200
+  ✓  Same results
+  ✓  Best match
+  ✓  Exclusions
+
+→ Baseline only
+  GET http://127.0.0.1:3000/api/users/1/recommendations?algorithm=naive [200 OK, 738B, 4ms]
+  ✓  HTTP 200
+  ✓  Every user examined
+
+→ Isolated user
+  GET http://127.0.0.1:3000/api/users/25/recommendations [200 OK, 380B, 6ms]
+  ✓  HTTP 200
+  ✓  Empty ranking
+
+→ PDF example one
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 682B, 8ms]
+  ✓  HTTP 200
+  ✓  Exact order
+  ✓  Same paths
+  ✓  Two mutuals
+
+→ PDF example two
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 554B, 6ms]
+  ✓  HTTP 200
+  ✓  Exact order
+  ✓  Same paths
+  ✓  Two mutuals
+
+→ PDF exercise
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 683B, 5ms]
+  ✓  HTTP 200
+  ✓  Exact order
+  ✓  Same paths
+  ✓  Two mutuals
+
+→ Add a friendship
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 768B, 6ms]
+  ✓  HTTP 200
+  ✓  Friend added
+  ✓  New candidate
+  ✓  Removed candidate
+
+→ Reverse friendship
+  POST http://127.0.0.1:3000/api/recommendations [200 OK, 678B, 6ms]
+  ✓  HTTP 200
+  ✓  Undirected
+
+→ Self loop
+  POST http://127.0.0.1:3000/api/recommendations [400 Bad Request, 294B, 5ms]
+  ✓  HTTP 400
+  ✓  Error explained
+
+→ Invalid method
+  POST http://127.0.0.1:3000/api/recommendations [400 Bad Request, 267B, 8ms]
+  ✓  HTTP 400
+  ✓  Error explained
+
+→ Missing user
+  POST http://127.0.0.1:3000/api/recommendations [404 Not Found, 254B, 4ms]
+  ✓  HTTP 404
+  ✓  Error explained
+
+→ Benchmark report
+  GET http://127.0.0.1:3000/api/benchmarks [200 OK, 6.23kB, 4ms]
+  ✓  HTTP 200
+  ✓  All sizes
+  ✓  Identical rankings
+  ✓  Five runs
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               14 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               14 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                0 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │               41 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 423ms                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 12.67kB (approx)                        │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 8ms [min: 4ms, max: 45ms, s.d.: 10ms] │
+└──────────────────────────────────────────────────────────────┘

@@ -1,0 +1,439 @@
+{
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "platform": "linux",
+  "repeats": 5,
+  "queriesPerRun": 100,
+  "datasets": [
+    {
+      "n": 1000,
+      "m": 3000,
+      "isolated": 14,
+      "low": 65,
+      "maxDegree": 89,
+      "naive": {
+        "peakMB": 56.451072,
+        "runs": [
+          {
+            "ms": 0.13337017000000287,
+            "users": 1000,
+            "relationships": 5321.5,
+            "candidates": 67.47
+          },
+          {
+            "ms": 0.2167083500000001,
+            "users": 1000,
+            "relationships": 6181.32,
+            "candidates": 73.66
+          },
+          {
+            "ms": 0.28053090000000114,
+            "users": 1000,
+            "relationships": 5925.06,
+            "candidates": 60.67
+          },
+          {
+            "ms": 0.2573293700000008,
+            "users": 1000,
+            "relationships": 6164.28,
+            "candidates": 74.45
+          },
+          {
+            "ms": 0.14291695999999918,
+            "users": 1000,
+            "relationships": 5331.58,
+            "candidates": 60.77
+          }
+        ],
+        "ms": 0.2061711500000008,
+        "users": 1000,
+        "relationships": 5784.748,
+        "candidates": 67.404
+      },
+      "bfs": {
+        "peakMB": 61.673472,
+        "runs": [
+          {
+            "ms": 0.1358129799999986,
+            "users": 72.83,
+            "relationships": 91.1,
+            "candidates": 67.47
+          },
+          {
+            "ms": 0.2633575899999988,
+            "users": 79.94,
+            "relationships": 102.86,
+            "candidates": 73.66
+          },
+          {
+            "ms": 0.04314517999999992,
+            "users": 66.69,
+            "relationships": 86.57,
+            "candidates": 60.67
+          },
+          {
+            "ms": 0.27421731999999904,
+            "users": 80.72,
+            "relationships": 105.22,
+            "candidates": 74.45
+          },
+          {
+            "ms": 0.1369819000000001,
+            "users": 66.14,
+            "relationships": 83.1,
+            "candidates": 60.77
+          }
+        ],
+        "ms": 0.17070299399999928,
+        "users": 73.26399999999998,
+        "relationships": 93.77000000000001,
+        "candidates": 67.404
+      },
+      "identical": true
+    },
+    {
+      "n": 10000,
+      "m": 30000,
+      "isolated": 136,
+      "low": 861,
+      "maxDegree": 100,
+      "naive": {
+        "peakMB": 65.347584,
+        "runs": [
+          {
+            "ms": 1.3329025200000009,
+            "users": 10000,
+            "relationships": 65036.82,
+            "candidates": 79.94
+          },
+          {
+            "ms": 1.3616520999999988,
+            "users": 10000,
+            "relationships": 66026.04,
+            "candidates": 83.33
+          },
+          {
+            "ms": 1.4744991799999945,
+            "users": 10000,
+            "relationships": 51662.62,
+            "candidates": 79.6
+          },
+          {
+            "ms": 1.235704319999993,
+            "users": 10000,
+            "relationships": 55058.04,
+            "candidates": 76.54
+          },
+          {
+            "ms": 1.3678933700000016,
+            "users": 10000,
+            "relationships": 60086.86,
+            "candidates": 83.61
+          }
+        ],
+        "ms": 1.3545302979999978,
+        "users": 10000,
+        "relationships": 59574.076,
+        "candidates": 80.604
+      },
+      "bfs": {
+        "peakMB": 68.886528,
+        "runs": [
+          {
+            "ms": 0.053448270000000804,
+            "users": 86.46,
+            "relationships": 98.85,
+            "candidates": 79.94
+          },
+          {
+            "ms": 0.054099440000000526,
+            "users": 89.95,
+            "relationships": 102.95,
+            "candidates": 83.33
+          },
+          {
+            "ms": 0.06315985000000011,
+            "users": 84.77,
+            "relationships": 93.57,
+            "candidates": 79.6
+          },
+          {
+            "ms": 0.03134493999999975,
+            "users": 82.05,
+            "relationships": 91.15,
+            "candidates": 76.54
+          },
+          {
+            "ms": 0.08321295000000063,
+            "users": 89.63,
+            "relationships": 101.38,
+            "candidates": 83.61
+          }
+        ],
+        "ms": 0.05705309000000036,
+        "users": 86.572,
+        "relationships": 97.58,
+        "candidates": 80.604
+      },
+      "identical": true
+    },
+    {
+      "n": 50000,
+      "m": 200000,
+      "isolated": 543,
+      "low": 1125,
+      "maxDegree": 141,
+      "naive": {
+        "peakMB": 103.391232,
+        "runs": [
+          {
+            "ms": 14.240051869999997,
+            "users": 50000,
+            "relationships": 368931.52,
+            "candidates": 144.76
+          },
+          {
+            "ms": 14.75905366000002,
+            "users": 50000,
+            "relationships": 403346.42,
+            "candidates": 168.1
+          },
+          {
+            "ms": 13.789346599999995,
+            "users": 50000,
+            "relationships": 344935.7,
+            "candidates": 144.16
+          },
+          {
+            "ms": 14.559255149999998,
+            "users": 50000,
+            "relationships": 382823.18,
+            "candidates": 157.9
+          },
+          {
+            "ms": 13.492757979999988,
+            "users": 50000,
+            "relationships": 362432.32,
+            "candidates": 147.54
+          }
+        ],
+        "ms": 14.168093052,
+        "users": 50000,
+        "relationships": 372493.828,
+        "candidates": 152.492
+      },
+      "bfs": {
+        "peakMB": 99.557376,
+        "runs": [
+          {
+            "ms": 0.09537637000000046,
+            "users": 152.14,
+            "relationships": 165.56,
+            "candidates": 144.76
+          },
+          {
+            "ms": 0.08074818999999962,
+            "users": 176.17,
+            "relationships": 190.71,
+            "candidates": 168.1
+          },
+          {
+            "ms": 0.4185987200000011,
+            "users": 151.06,
+            "relationships": 162.98,
+            "candidates": 144.16
+          },
+          {
+            "ms": 0.21110762999999794,
+            "users": 165.56,
+            "relationships": 179.78,
+            "candidates": 157.9
+          },
+          {
+            "ms": 0.06515393000000187,
+            "users": 154.79,
+            "relationships": 167,
+            "candidates": 147.54
+          }
+        ],
+        "ms": 0.17419696800000023,
+        "users": 159.944,
+        "relationships": 173.206,
+        "candidates": 152.492
+      },
+      "identical": true
+    },
+    {
+      "n": 100000,
+      "m": 500000,
+      "isolated": 1011,
+      "low": 508,
+      "maxDegree": 176,
+      "naive": {
+        "peakMB": 160.17408,
+        "runs": [
+          {
+            "ms": 39.38700262,
+            "users": 100000,
+            "relationships": 901901.7,
+            "candidates": 248.23
+          },
+          {
+            "ms": 41.26595613999995,
+            "users": 100000,
+            "relationships": 990732.26,
+            "candidates": 244.44
+          },
+          {
+            "ms": 41.143042149999985,
+            "users": 100000,
+            "relationships": 863908.22,
+            "candidates": 186.5
+          },
+          {
+            "ms": 40.89129692999995,
+            "users": 100000,
+            "relationships": 845909.74,
+            "candidates": 212.32
+          },
+          {
+            "ms": 41.25409228000019,
+            "users": 100000,
+            "relationships": 902901.5,
+            "candidates": 243.84
+          }
+        ],
+        "ms": 40.78827802400001,
+        "users": 100000,
+        "relationships": 901070.684,
+        "candidates": 227.06599999999997
+      },
+      "bfs": {
+        "peakMB": 153.493504,
+        "runs": [
+          {
+            "ms": 0.10811313000000268,
+            "users": 257.25,
+            "relationships": 275.85,
+            "candidates": 248.23
+          },
+          {
+            "ms": 0.1487437699999964,
+            "users": 254.35,
+            "relationships": 274.29,
+            "candidates": 244.44
+          },
+          {
+            "ms": 0.19137463000000024,
+            "users": 195.14,
+            "relationships": 212.73,
+            "candidates": 186.5
+          },
+          {
+            "ms": 0.08459265999999843,
+            "users": 220.78,
+            "relationships": 238.03,
+            "candidates": 212.32
+          },
+          {
+            "ms": 0.1933341800000028,
+            "users": 252.87,
+            "relationships": 271.12,
+            "candidates": 243.84
+          }
+        ],
+        "ms": 0.1452316740000001,
+        "users": 236.07799999999997,
+        "relationships": 254.404,
+        "candidates": 227.06599999999997
+      },
+      "identical": true
+    },
+    {
+      "n": 500000,
+      "m": 2000000,
+      "isolated": 5280,
+      "low": 11562,
+      "maxDegree": 145,
+      "naive": {
+        "peakMB": 424.628224,
+        "runs": [
+          {
+            "ms": 211.17699716999994,
+            "users": 500000,
+            "relationships": 4144823.06,
+            "candidates": 169.56
+          },
+          {
+            "ms": 185.1038056899998,
+            "users": 500000,
+            "relationships": 3539935.88,
+            "candidates": 153.14
+          },
+          {
+            "ms": 202.23557220999982,
+            "users": 500000,
+            "relationships": 3979828.08,
+            "candidates": 164.3
+          },
+          {
+            "ms": 192.1260953299998,
+            "users": 500000,
+            "relationships": 3349941.24,
+            "candidates": 146.58
+          },
+          {
+            "ms": 201.69266176999997,
+            "users": 500000,
+            "relationships": 4519725.3,
+            "candidates": 146.19
+          }
+        ],
+        "ms": 198.46702643399988,
+        "users": 500000,
+        "relationships": 3906850.712,
+        "candidates": 155.954
+      },
+      "bfs": {
+        "peakMB": 418.050048,
+        "runs": [
+          {
+            "ms": 0.06818419999998242,
+            "users": 177.85,
+            "relationships": 189.91,
+            "candidates": 169.56
+          },
+          {
+            "ms": 0.053290330000018,
+            "users": 160.22,
+            "relationships": 171.14,
+            "candidates": 153.14
+          },
+          {
+            "ms": 0.19465780999999424,
+            "users": 172.26,
+            "relationships": 184.12,
+            "candidates": 164.3
+          },
+          {
+            "ms": 0.056674269999994066,
+            "users": 153.28,
+            "relationships": 162.91,
+            "candidates": 146.58
+          },
+          {
+            "ms": 0.04579709000001458,
+            "users": 155.23,
+            "relationships": 168.63,
+            "candidates": 146.19
+          }
+        ],
+        "ms": 0.08372074000000067,
+        "users": 163.768,
+        "relationships": 175.34199999999998,
+        "candidates": 155.954
+      },
+      "identical": true
+    }
+  ]
+}

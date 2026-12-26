@@ -1,0 +1,387 @@
+{
+  "info": {
+    "name": "Orbit | FriendSuggest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Service health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Healthy\", function () { pm.expect(orbitResult.ok).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demo network",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/network"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Profiles\", function () { pm.expect(orbitResult.people.length === 25).to.eql(true); });",
+              "pm.test(\"Edges\", function () { pm.expect(orbitResult.edges.length > 30).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Full comparison",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1/recommendations?algorithm=both"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Same results\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
+              "pm.test(\"Best match\", function () { pm.expect(orbitResult.bfs.rows[0].id === 6 && orbitResult.bfs.rows[0].count === 4).to.eql(true); });",
+              "pm.test(\"Exclusions\", function () { pm.expect(orbitResult.bfs.rows.every(r => r.id !== 1 && !orbitResult.friends.includes(r.id))).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Baseline only",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/1/recommendations?algorithm=naive"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Every user examined\", function () { pm.expect(orbitResult.naive.stats.usersExamined === 25).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Isolated user",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/users/25/recommendations"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Empty ranking\", function () { pm.expect(orbitResult.bfs.rows.length === 0).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF example one",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"algorithm\": \"both\",\n  \"graph\": {\n    \"size\": 6,\n    \"edges\": [\n      [\n        1,\n        2\n      ],\n      [\n        1,\n        3\n      ],\n      [\n        2,\n        4\n      ],\n      [\n        2,\n        5\n      ],\n      [\n        3,\n        4\n      ],\n      [\n        3,\n        6\n      ]\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Exact order\", function () { pm.expect(orbitResult.bfs.rows.map(r => r.id).join(',') === '4,5,6').to.eql(true); });",
+              "pm.test(\"Same paths\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
+              "pm.test(\"Two mutuals\", function () { pm.expect(orbitResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF example two",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"algorithm\": \"both\",\n  \"graph\": {\n    \"size\": 5,\n    \"edges\": [\n      [\n        1,\n        2\n      ],\n      [\n        1,\n        3\n      ],\n      [\n        2,\n        3\n      ],\n      [\n        2,\n        4\n      ],\n      [\n        3,\n        4\n      ]\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Exact order\", function () { pm.expect(orbitResult.bfs.rows.map(r => r.id).join(',') === '4').to.eql(true); });",
+              "pm.test(\"Same paths\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
+              "pm.test(\"Two mutuals\", function () { pm.expect(orbitResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF exercise",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"algorithm\": \"both\",\n  \"graph\": {\n    \"size\": 8,\n    \"edges\": [\n      [\n        1,\n        2\n      ],\n      [\n        1,\n        3\n      ],\n      [\n        2,\n        4\n      ],\n      [\n        2,\n        5\n      ],\n      [\n        3,\n        5\n      ],\n      [\n        3,\n        6\n      ],\n      [\n        4,\n        7\n      ],\n      [\n        5,\n        7\n      ],\n      [\n        6,\n        8\n      ]\n    ]\n  }\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Exact order\", function () { pm.expect(orbitResult.bfs.rows.map(r => r.id).join(',') === '5,4,6').to.eql(true); });",
+              "pm.test(\"Same paths\", function () { pm.expect(orbitResult.identical).to.eql(true); });",
+              "pm.test(\"Two mutuals\", function () { pm.expect(orbitResult.bfs.rows[0].mutual.join(',') === '2,3').to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add a friendship",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"additions\": [\n    [\n      1,\n      6\n    ]\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Friend added\", function () { pm.expect(orbitResult.friends.includes(6)).to.eql(true); });",
+              "pm.test(\"New candidate\", function () { pm.expect(orbitResult.bfs.rows.some(r => r.id === 16)).to.eql(true); });",
+              "pm.test(\"Removed candidate\", function () { pm.expect(!orbitResult.bfs.rows.some(r => r.id === 6)).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reverse friendship",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 6,\n  \"additions\": [\n    [\n      1,\n      6\n    ]\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Undirected\", function () { pm.expect(orbitResult.friends.includes(1)).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Self loop",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"additions\": [\n    [\n      1,\n      1\n    ]\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Error explained\", function () { pm.expect(typeof orbitResult.error === \"string\").to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Invalid method",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 1,\n  \"algorithm\": \"dfs\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });",
+              "pm.test(\"Error explained\", function () { pm.expect(typeof orbitResult.error === \"string\").to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Missing user",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/recommendations",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target\": 90\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });",
+              "pm.test(\"Error explained\", function () { pm.expect(typeof orbitResult.error === \"string\").to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Benchmark report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/benchmarks"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const orbitResult = pm.response.json();",
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"All sizes\", function () { pm.expect(orbitResult.datasets.length === 5 && orbitResult.datasets[4].n === 500000).to.eql(true); });",
+              "pm.test(\"Identical rankings\", function () { pm.expect(orbitResult.datasets.every(d => d.identical)).to.eql(true); });",
+              "pm.test(\"Five runs\", function () { pm.expect(orbitResult.datasets.every(d => d.bfs.runs.length === 5 && d.naive.runs.length === 5)).to.eql(true); });"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ]
+}
