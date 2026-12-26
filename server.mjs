@@ -9,6 +9,8 @@ const files = new Map([
   ['/app.js', 'text/javascript; charset=utf-8'],
   ['/app.css', 'text/css; charset=utf-8'],
   ['/people.webp', 'image/webp'],
+  ['/profiles.webp', 'image/webp'],
+  ['/discover.webp', 'image/webp'],
   ['/favicon.svg', 'image/svg+xml'],
   ['/inter.woff2', 'font/woff2'],
 ])

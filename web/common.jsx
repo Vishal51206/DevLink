@@ -1,26 +1,41 @@
 import { useEffect, useRef } from 'react'
 import { X, CodeXml, Database, UserRoundPlus, Check } from 'lucide-react'
 import icons from './icons.json'
+export function Mark({ skill, size = 16 }) {
+  const v = icons[skill]
+  return v ? (
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill={'#' + v[0]}>
+      <path d={v[1]} />
+    </svg>
+  ) : (
+    <CodeXml size={size} />
+  )
+}
 
 export function Face({ person: p, size = 48, online = false }) {
-  const index = p.id - 1
+  const extra = p.id > 25,
+    cols = extra ? 6 : 5,
+    index = extra ? p.id - 26 : p.id - 1
   return (
     <span className="portrait" aria-hidden="true" style={{ width: size, height: size }}>
       <span
-        className="face"
-        style={{ backgroundPosition: (index % 5) * 25 + '% ' + Math.floor(index / 5) * 25 + '%' }}
+        className={extra ? 'face extra' : 'face'}
+        style={{
+          backgroundPosition:
+            ((index % cols) * 100) / (cols - 1) + '% ' + Math.floor(index / cols) * 25 + '%',
+        }}
       />
       {online && p.available && <i />}
     </span>
   )
 }
-export function Skills({ skills, active = '' }) {
+export function Skills({ skills, compact = false }) {
   return (
     <div className="skills">
       {skills.map((skill) => {
         const icon = icons[skill]
         return (
-          <span key={skill} className={active === skill ? 'tag highlight' : 'tag'}>
+          <span key={skill} className="tag" title={skill}>
             {icon ? (
               <svg aria-hidden="true" height="15" width="15" fill={'#' + icon[0]} viewBox="0 0 24 24">
                 <path d={icon[1]} />
@@ -30,14 +45,18 @@ export function Skills({ skills, active = '' }) {
             ) : (
               <CodeXml size={14} />
             )}
-            {skill}
+            {compact && skill === 'Tailwind CSS'
+              ? 'Tailwind'
+              : compact && skill === 'PostgreSQL'
+                ? 'Postgres'
+                : skill}
           </span>
         )
       })}
     </div>
   )
 }
-export function Dialog({ title, close, wide = false, children }) {
+export function Dialog({ title, close, wide = false, drawer = false, children }) {
   const ref = useRef(null)
   useEffect(() => {
     const el = ref.current
@@ -53,7 +72,7 @@ export function Dialog({ title, close, wide = false, children }) {
     <dialog
       aria-label={title}
       ref={ref}
-      className={wide ? 'wide' : ''}
+      className={drawer ? 'drawer' : wide ? 'wide' : ''}
       onCancel={close}
       onClick={(e) => {
         if (e.target === ref.current) close()

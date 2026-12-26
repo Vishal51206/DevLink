@@ -75,7 +75,7 @@ function Chart({ data, metric }) {
             <g key={v}>
               <path d={'M74 ' + y(v) + 'h420'} stroke="#e4e4ee" />
               <text textAnchor="end" x="63" y={y(v) + 5}>
-                {v >= 1000 ? v / 1000 + 'k' : v}
+                {v >= 1000000 ? '1M' : v >= 1000 ? v / 1000 + 'k' : v}
               </text>
             </g>
           )

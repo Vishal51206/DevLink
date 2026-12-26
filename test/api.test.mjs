@@ -94,6 +94,8 @@ test('the runnable package serves the complete offline client', async () => {
     ['/app.js', 'text/javascript'],
     ['/app.css', 'text/css'],
     ['/people.webp', 'image/webp'],
+    ['/profiles.webp', 'image/webp'],
+    ['/discover.webp', 'image/webp'],
     ['/inter.woff2', 'font/woff2'],
     ['/favicon.svg', 'image/svg+xml'],
   ]) {

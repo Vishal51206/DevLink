@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { Play, Maximize2, Waypoints, Pause, FolderGit2 } from 'lucide-react'
-import { Face, Dialog, TeamButton } from './common.jsx'
+import { Play, Pause } from 'lucide-react'
+import { Face } from './common.jsx'
 
 // Curves run through the actual mutuals supplied by the API. For legibility,
 // show up to four at a time. Both ends stay fixed while paths change.
@@ -23,7 +23,7 @@ const layouts = [
     [54, 81],
   ],
 ]
-function Diagram({ me, match, mutuals, open, large = false }) {
+export default function Diagram({ me, match, mutuals, open, large = false }) {
   const [part, setPart] = useState(0),
     [step, setStep] = useState(2),
     [playing, setPlaying] = useState(false)
@@ -92,7 +92,7 @@ function Diagram({ me, match, mutuals, open, large = false }) {
         </button>
         {mutuals.length > 4 && (
           <button className="parts" onClick={() => setPart((part + 1) % Math.ceil(mutuals.length / 4))}>
-            Paths {part * 4 + 1}–{part * 4 + list.length} of {mutuals.length}
+            Next · {part * 4 + 1}–{part * 4 + list.length} of {mutuals.length}
           </button>
         )}
       </div>
@@ -104,66 +104,5 @@ function Diagram({ me, match, mutuals, open, large = false }) {
         </p>
       )}
     </>
-  )
-}
-export default function ConnectionMap({ me, match, mutuals, open, team, closeMobile }) {
-  const [wide, setWide] = useState(false)
-  const args = {
-    me,
-    match,
-    mutuals,
-    open: (id) => {
-      setWide(false)
-      open(id)
-    },
-  }
-  return (
-    <section className="panel mapCard">
-      <div className="between mapHead">
-        <h2>
-          <Waypoints className="purple" size={21} />
-          Connection map
-        </h2>
-        <button className="ico" aria-label="Expand connection map" onClick={() => setWide(true)}>
-          <Maximize2 size={18} />
-        </button>
-      </div>
-      <Diagram {...args} />
-      <div className="mapInfo">
-        <div className="between">
-          <h2>{match.name}</h2>
-          <span className={'avail' + (!match.available ? ' busy' : '')}>
-            <i />
-            {match.available ? 'Available' : 'Busy'}
-          </span>
-        </div>
-        <p className="muted">
-          {match.role} · {match.city}
-        </p>
-        <div className="project">
-          <strong>
-            <FolderGit2 size={17} />
-            {match.project.title}
-          </strong>
-          <p>{match.project.description}</p>
-        </div>
-        <div className="actions">
-          <button className="btn" onClick={() => open(match.id)}>
-            View profile
-          </button>
-          <TeamButton {...team} />
-        </div>
-        {closeMobile && (
-          <button className="textBtn" onClick={closeMobile}>
-            Back to results
-          </button>
-        )}
-      </div>
-      {wide && (
-        <Dialog wide title={'You and ' + match.name} close={() => setWide(false)}>
-          <Diagram {...args} large />
-        </Dialog>
-      )}
-    </section>
   )
 }

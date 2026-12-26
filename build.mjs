@@ -8,7 +8,7 @@ const options = {
   minify: true,
   jsx: 'automatic',
   target: ['es2021'],
-  external: ['/people.webp', '/inter.woff2'],
+  external: ['/discover.webp', '/profiles.webp', '/people.webp', '/inter.woff2'],
   legalComments: 'inline',
 }
 await copyFile(
