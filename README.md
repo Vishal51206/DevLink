@@ -1,6 +1,6 @@
-# DevLink 2.0
+# DevLink
 
-**SNIST Y24 · Phase 2 · Group 2 · FriendSuggest**  
+**FriendSuggest**  
 React client, Node.js API, undirected graph, two-hop breadth-first search.
 
 Aarav is building a Spring Boot API. He needs a teammate who knows React and TypeScript. Who could a friend introduce? Who else is available if his friends do not know anyone with the skills?
